@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSC500 Link</title>
+<style>
+  /* colours, font and background of alexbellomo.com (css/styles.css) */
+  @font-face { font-family: Swansea; src: url(../assets/fonts/Swansea/SWANSE__.TTF); }
+  @font-face { font-family: Swansea; font-weight: bold; src: url(../assets/fonts/Swansea/SWANSE_B.TTF); }
+  :root { color-scheme: dark; --g: linear-gradient(135deg, #e052a0, #f15d40); --line: #444; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font: 16px/1.45 Swansea, -apple-system, system-ui, sans-serif; margin: 0; color: #fff; background: #0f0f0f url(../assets/images/idk.png); border-top: 5px solid; border-image: var(--g) 1; min-height: 100vh; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 30px; margin: 0 0 20px; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  h1 span { display: inline-block; padding: 2px 8px; background: var(--g); }
+  section { background: rgba(15, 15, 15, .85); border: 1px solid #242424; border-radius: 5px; padding: 18px 16px; margin: 0 0 16px; }
+  #conn { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+  section.on { padding: 4px 16px; } section.on h2 { display: none; } section.on #conn { margin: 6px 0; } section.on #info { color: #fff; }
+  #tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 16px; background: rgba(15, 15, 15, .85); border: 1px solid #242424; border-radius: 5px; overflow: hidden; }
+  #tabs button { border: 0; border-radius: 0; background: none; padding: 12px 2px; color: #c8c8c8; }
+  #tabs button[aria-selected=true] { color: #fff; background: var(--g) 0 100%/100% 3px no-repeat; }
+  #tabs button:focus-visible { outline-offset: -3px; }
+  .panel { animation: in .3s; }
+  @keyframes in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+  p { margin: 0 0 10px; }
+  a { color: #ff8fc4; }
+  button { font: inherit; font-weight: bold; color: #fff; min-height: 44px; padding: 8px 14px; border-radius: 5px; border: 1px solid var(--line); background: #1c1c1c; cursor: pointer; }
+  button.main { border: 0; background: var(--g); }
+  button.wide { width: 100%; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  input[type=text], input[type=search], input[type=number] { font: inherit; color: #fff; background: #1c1c1c; min-height: 44px; padding: 8px 10px; border-radius: 5px; border: 1px solid var(--line); }
+  input[type=file] { font: inherit; max-width: 100%; }
+  input[type=file]::file-selector-button { font: inherit; font-weight: bold; color: #fff; min-height: 44px; padding: 8px 14px; margin-right: 10px; border-radius: 5px; border: 1px solid var(--line); background: #1c1c1c; }
+  input[type=checkbox] { width: 20px; height: 20px; accent-color: #e052a0; vertical-align: -4px; margin: 0 6px 0 0; }
+  label { display: block; margin: 12px 0; }
+  summary { cursor: pointer; padding: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  td, th { border-bottom: 1px solid #242424; padding: 8px 4px; text-align: left; font-size: 15px; }
+  td:last-child { text-align: right; white-space: nowrap; }
+  td:first-child { overflow-wrap: anywhere; }
+  th { white-space: nowrap; }
+  td button { margin: 0 0 0 4px; padding: 6px 8px; font-size: 14px; }
+  .small { font-size: 14px; color: #c8c8c8; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  .row input[type=text], .row input[type=search] { flex: 1 1 180px; min-width: 0; }
+  progress { width: 100%; height: 8px; margin: 12px 0 4px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: #2a2a2a; }
+  progress::-webkit-progress-bar { background: #2a2a2a; }
+  progress::-webkit-progress-value { background: var(--g); }
+  progress::-moz-progress-bar { background: var(--g); }
+  #cam { display: block; width: 100%; max-height: 50vh; border-radius: 5px; background: #000; margin: 10px 0; }
+  #log { font: 12px ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; background: #000; padding: 8px; border-radius: 5px; margin-top: 10px; }
+  #map { position: relative; height: min(52vh, 420px); overflow: hidden; border-radius: 5px; background: #1c1c1c; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #map:has(#mapOff:not([hidden])) { height: 140px; }
+  #tiles img { position: absolute; width: 256px; height: 256px; pointer-events: none; max-width: none; }
+  #cross { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; pointer-events: none;
+    background: linear-gradient(#e00,#e00) 50%/3px 100% no-repeat, linear-gradient(#e00,#e00) 50%/100% 3px no-repeat; }
+  #lFind { border: 1px solid var(--line); border-radius: 5px; overflow: hidden; margin: -4px 0 10px; }
+  #lFind button { display: block; width: 100%; border: 0; border-radius: 0; text-align: left; padding: 10px 12px; overflow-wrap: anywhere; }
+  #lFind button + button { border-top: 1px solid #333; }
+  #lFind button span { display: block; font-weight: normal; font-size: 14px; color: #c8c8c8; }
+  #zoomer { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
+  #zoomer button { width: 44px; font-size: 20px; padding: 0; }
+  #attr { position: absolute; right: 0; bottom: 0; font-size: 11px; background: #fffc; color: #222; padding: 1px 5px; }
+  #attr a { color: #0645ad; }
+  #mapOff { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 10px; padding: 12px; background: #1c1c1c; }
+  .dot { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #e052a0; border: 2px solid #fff; pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+<h1><span>BSC500 Link</span></h1>
+
+<section id="sConn">
+  <h2 id="hConn">Connect</h2>
+  <p id="sDev" class="small"></p>
+  <button id="bConnect" class="main wide" disabled>Connect</button>
+  <div id="conn"><div id="info" class="small" role="status"></div><button id="bDisconnect" disabled hidden>Disconnect</button></div>
+  <details id="dDev"><summary class="small" id="sumDev">Change device</summary>
+    <p>On the BSC500, open the Pair Phone page and scan its QR code.</p>
+    <div class="row"><button id="bScan" class="main">Scan QR Code</button><button id="bPhoto">Use a Photo</button><input type="file" id="fQr" accept="image/*" hidden></div>
+    <div id="scan" hidden><video id="cam" playsinline muted></video><button id="bStop">Stop Camera</button></div>
+    <div id="sQr" class="small" role="status"></div>
+    <div class="row"><input type="text" id="iDev" placeholder="Or type the 8-digit number" aria-label="Device number" autocomplete="off"><button id="bDev">Save</button></div></details>
+</section>
+
+<div id="tabs" role="tablist" hidden>
+  <button role="tab" id="t-courses" aria-controls="p-courses">Courses</button><button role="tab" id="t-places" aria-controls="p-places">Places</button><button role="tab" id="t-rides" aria-controls="p-rides">Rides</button><button role="tab" id="t-weather" aria-controls="p-weather">Weather</button>
+</div>
+
+<section id="p-courses" class="panel" role="tabpanel" aria-labelledby="t-courses" hidden>
+  <p>Choose a GPX, FIT, TCX or CNX file.</p>
+  <input type="file" id="fCourse" aria-label="Course file" accept=".gpx,.fit,.tcx,.cnx">
+  <div id="course" hidden>
+    <label><input type="checkbox" id="cNav">Start navigation after upload</label>
+    <button id="bUpload" class="main" disabled>Send Course</button>
+  </div>
+  <progress id="pUpload" value="0" max="1" hidden></progress>
+  <div id="sUpload" class="small" role="status"></div>
+</section>
+
+<section id="p-places" class="panel" role="tabpanel" aria-labelledby="t-places" hidden>
+  <div class="row"><input type="search" id="iFind" placeholder="Search for a place or address" aria-label="Search for a place or address" aria-controls="lFind" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+  <div id="lFind" aria-label="Suggestions" hidden></div>
+  <div id="sFind" class="small" role="status"></div>
+  <p class="small">Search: <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a> by Komoot, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+  <div id="map"><div id="tiles"></div><div id="cross"></div>
+    <div id="zoomer"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zHere" aria-label="My location">◎</button></div>
+    <div id="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+    <div id="mapOff"><div class="row" style="margin: 0; justify-content: center"><button id="bHere">My Location</button><button id="bMap">Show Map</button></div><span class="small">Loads map pictures from openstreetmap.org</span></div></div>
+  <div id="spot" hidden><p class="small" style="margin-top: 10px">Tap or drag the map to put the cross on your spot.</p><div class="row"><input type="text" id="iName" placeholder="Name" aria-label="Name of the place" maxlength="24" autocomplete="off"><button id="bSend" class="main" disabled>Save This Spot</button></div></div>
+  <table id="tPl"><thead><tr><th>On the device</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="row"><button id="bPlaces" disabled>Refresh</button><span id="sPl" class="small" role="status"></span></div>
+</section>
+
+<section id="p-weather" class="panel" role="tabpanel" aria-labelledby="t-weather" hidden>
+  <button id="bWeather" disabled>Send Weather</button>
+  <label><input type="checkbox" id="cAutoWx">Send it whenever the device asks</label>
+  <div id="sWx" class="small" role="status"></div>
+  <p class="small">Sends your approximate location to Open-Meteo. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, rounded.</p>
+</section>
+
+<section id="p-rides" class="panel" role="tabpanel" aria-labelledby="t-rides" hidden>
+  <button id="bList" disabled>Refresh</button>
+  <div id="rides" hidden>
+    <table id="tAct"><thead><tr><th>Start</th><th>Size</th><th></th></tr></thead><tbody></tbody></table>
+    <label class="small"><input type="checkbox" id="cDel">Show delete buttons</label>
+  </div>
+  <progress id="pDown" value="0" max="1" hidden></progress>
+  <div id="sDown" class="small" role="status"></div>
+  <button id="bSave" class="main" hidden>Save File</button>
+</section>
+
+<details><summary class="small">Troubleshooting</summary>
+  <label class="small"><input type="number" id="chunk" value="180" min="20" max="500" style="width:90px"> bytes per write</label>
+  <div class="row"><button id="bCopy">Copy Log</button><span id="sVer" class="small"></span><span id="sCopy" class="small" role="status"></span></div>
+  <div id="log"></div>
+</details>
+</main>
+
+<script>
+'use strict';
+// ------------------------------------------------------------------ protocol (mirror of tools/ble/bsc500proto.py)
+const CH = ['9e', '8e', '7e', '6e', '3e'];
+const uuid = (k, ch) => `6e40000${k}-b5a3-f393-e0a9-e50e24dcca${ch}`;
+const T8 = []; for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0x8c : c >>> 1; T8.push(c); }
+const crc8 = d => { let c = 0; for (const b of d) c = T8[c ^ b]; return c; };
+const T32 = []; for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; T32.push(c >>> 0); }
+const crc32 = d => { let c = 0xffffffff; for (const b of d) c = T32[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const cat = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), o = new Uint8Array(n); let p = 0; for (const x of a) { o.set(x, p); p += x.length; } return o; };
+const enc = s => new TextEncoder().encode(s);
+
+function header(type, svc, b2 = 0xff, marker = 0xff, b4 = 0xff, b5 = 0xff, len = 0, pcrc = 0xff, b10 = 0xff) {
+  const h = new Uint8Array(20).fill(0xff);
+  h[0] = type; h[1] = svc; h[2] = b2; h[3] = marker; h[4] = b4; h[5] = b5;
+  h[7] = (len >> 8) & 0xff; h[8] = len & 0xff; h[9] = pcrc; h[10] = b10;
+  h[19] = crc8(h.subarray(0, 19));
+  return h;
+}
+const parseHeader = h => ({ type: h[0], svc: h[1], b2: h[2], marker: h[3], b4: h[4], b5: h[5],
+  len: (h[7] << 8) | h[8], status: h[7], b10: h[10], ok: crc8(h.subarray(0, 19)) === h[19] });
+const frame = (svc, pb, { b2 = 0xff, marker = 0xff, b4 = 0xff } = {}) => cat(header(1, svc, b2, marker, b4, 0xff, pb.length, crc8(pb)), pb);
+
+function varint(v) { // v: BigInt >= 0
+  const o = []; do { let b = Number(v & 0x7fn); v >>= 7n; if (v) b |= 0x80; o.push(b); } while (v); return o;
+}
+const pbU = (t, v) => new Uint8Array([...varint(BigInt(t << 3)), ...varint(BigInt.asUintN(32, BigInt(Math.trunc(v))))]);
+const pbI = (t, v) => new Uint8Array([...varint(BigInt(t << 3)), ...varint(BigInt.asUintN(64, BigInt(Math.trunc(v))))]);
+const pbB = (t, d) => { if (typeof d === 'string') d = enc(d); return cat(new Uint8Array([...varint(BigInt((t << 3) | 2)), ...varint(BigInt(d.length))]), d); };
+function pbParse(b) {
+  const out = {}; let i = 0;
+  const rd = () => { let v = 0n, s = 0n, c; do { c = b[i++]; v |= BigInt(c & 0x7f) << s; s += 7n; } while (c & 0x80); return v; };
+  while (i < b.length) {
+    const k = Number(rd()), tag = k >> 3, wt = k & 7; let v;
+    if (wt === 0) v = Number(BigInt.asUintN(32, rd()));
+    else if (wt === 2) { const n = Number(rd()); v = b.subarray(i, i + n); i += n; }
+    else if (wt === 5) { v = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24); i += 4; }
+    else if (wt === 1) { i += 8; v = null; }
+    else throw new Error('wire type ' + wt);
+    (out[tag] = out[tag] || []).push(v);
+  }
+  return out;
+}
+
+// file transfer svc 0x15: course only (file_type 2). Firmware/system types are never built here.
+function courseStream(data, name, ext, id, navigate) {
+  let pb = cat(pbU(1, 0x15), pbU(2, 3), pbU(3, 2), pbU(4, data.length), pbU(5, id), pbB(6, name), pbB(7, ext));
+  if (navigate) pb = cat(pb, pbU(10, 1));
+  const h = header(1, 0x15, 0xff, 0xAA, 3, 0xff, pb.length, crc8(pb));
+  return cat(h, new Uint8Array([0, 0, pb.length >> 8, pb.length & 0xff]), pb, data);
+}
+const FIT_EPOCH = 631065600;
+const actList = () => frame(6, cat(pbU(1, 6), pbU(2, 1)), { b4: 1 });
+const actDownload = id => frame(6, cat(pbU(1, 6), pbU(2, 3), pbB(3, pbU(1, id))), { marker: 0x55, b4: 3 });
+const actDelete = id => frame(6, cat(pbU(1, 6), pbU(2, 5), pbB(3, pbU(1, id))), { b4: 5 });
+
+// saved places svc 0x0d. The device's list has no ids, and an unknown id in change / delete acts on the FIRST place (bsc500proto.py):
+// places are edited by position, by moving the wanted one to the front.
+const MAX_PLACES = 20, MAX_NAME = 24;
+function placeName(s) {
+  s = s.replace(/[\u0000-\u001f\u007f]/g, '').trim(); let o = '';
+  for (const c of s) { if (enc(o + c).length > MAX_NAME) break; o += c; }
+  return o.trim() || 'Pin';
+}
+const placesList = () => frame(0x0d, cat(pbU(1, 0x0d), pbU(2, 1)), { b4: 1 });
+const freshId = () => 0x40000000 + Math.floor(Math.random() * 0x3fffffff);
+function placeFrame(op, p, id) {
+  if (!(Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180)) throw new Error('position');
+  const m = cat(pbI(1, Math.round(p.lat * 1e7)), pbI(2, Math.round(p.lon * 1e7)), pbB(3, placeName(p.name)), pbU(4, id));
+  return frame(0x0d, cat(pbU(1, 0x0d), pbU(2, op), pbB(8, cat(pbU(1, 1), pbB(2, m)))), { b4: op });
+}
+const NOWHERE = { lat: 0, lon: 0, name: 'x' };
+function placeOps(places, k, neu) {   // [[op, frame]...]: delete place k, or change it to neu
+  const out = [];
+  for (const p of places.slice(0, k)) {
+    const add = [3, placeFrame(3, p, freshId())], rm = [4, placeFrame(4, NOWHERE, freshId())];
+    out.push(...(places.length >= MAX_PLACES ? [rm, add] : [add, rm]));
+  }
+  out.push(neu ? [5, placeFrame(5, neu, freshId())] : [4, placeFrame(4, NOWHERE, freshId())]);
+  return out;
+}
+function parsePlaces(pb) {
+  const m = (pbParse(pb)[8] || [])[0]; if (!m) return [];
+  return (pbParse(m)[2] || []).map(e => { const f = pbParse(e);
+    return { lat: ((f[1] || [0])[0] | 0) / 1e7, lon: ((f[2] || [0])[0] | 0) / 1e7, name: f[3] ? new TextDecoder().decode(f[3][0]) : '' }; });
+}
+// coordinates out of typed text or a map link; null if there are none
+function findCoords(t) {
+  t = t.trim(); try { t = decodeURIComponent(t); } catch (e) {}
+  const N = '(-?\\d{1,3}(?:\\.\\d+)?)';
+  for (const r of [`!3d${N}!4d${N}`, `[?&](?:q|ll|query|destination|daddr|sll|center|coordinate)=(?:loc:)?${N}\\s*,\\s*${N}`, `[?&]mlat=${N}&mlon=${N}`, `@${N},${N}`,
+    `geo:${N},${N}`, `#map=\\d+/${N}/${N}`, `^${N}\\s*[,; ]\\s*${N}$`]) {
+    const m = new RegExp(r).exec(t); if (m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180) return { lat: +m[1], lon: +m[2] };
+  }
+  return null;
+}
+
+// weather svc 3 sub 2. Codes: QWeather-style numbers the firmware maps to its 13 icons.
+const WMO = { 0: 100, 1: 101, 2: 103, 3: 104, 45: 501, 48: 501, 51: 309, 53: 309, 55: 309, 56: 313, 57: 313, 61: 305, 63: 306,
+  65: 307, 66: 313, 67: 313, 71: 400, 73: 401, 75: 402, 77: 400, 80: 300, 81: 300, 82: 301, 85: 407, 86: 403, 95: 302, 96: 304, 99: 304 };
+const wcode = w => WMO[w] ?? 104;
+function weatherPb(cur, daily, hourly) {
+  const parts = [pbU(1, 3), pbU(2, 2), pbU(3, 1)];
+  for (const d of daily.slice(0, 3)) parts.push(pbB(4, cat(pbU(1, d.code), pbI(2, d.lo), pbI(3, d.hi), pbU(4, d.pop), pbB(5, d.date))));
+  parts.push(pbB(5, cat(pbU(1, cur.temp), pbU(2, cur.code), pbI(3, cur.lo), pbI(4, cur.hi), pbB(5, cur.time),
+    pbB(6, String(Math.round(cur.dir))), pbB(7, String(Math.round(cur.kmh))))));
+  for (const h of hourly.slice(0, 4)) parts.push(pbB(6, cat(pbU(1, h.code), pbI(2, h.temp), pbU(3, h.pop), pbB(4, h.time),
+    pbB(5, String(Math.round(h.dir))), pbB(6, String(Math.round(h.kmh))))));
+  return cat(...parts);
+}
+
+// ------------------------------------------------------------------ BLE plumbing
+const $ = id => document.getElementById(id);
+const log = (...a) => { const l = $('log'); l.textContent += a.join(' ') + '\n'; l.scrollTop = l.scrollHeight; };
+const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+let dev = null, wr = {}, rx = {}, waiters = [], download = null;
+
+// ---- one device only. Every BSC500 broadcasts manufacturer data 0x0073 = 8 digits (from its own stored number) + ff 43, readable before any connection.
+// The browser's picker is limited to the owner's number, and nothing is sent to a device that has not passed (sendNow checks `trusted`).
+const VERSION = 17;
+let paceMs = 20;      // pause after each packet of long data in Bluefy (180 B: about 8 KB/s)
+const MAKER = 0x73, KEY = 'bsc500-device';
+let myId = null, trusted = null, openDev = null;      // openDev: a connection that works although the browser says it is closed
+const isOn = () => !!(dev && (dev.gatt.connected || openDev === dev));
+function hangUp() { openDev = null; dev.gatt.disconnect(); }
+const goodId = s => /^\d{8}$/.test(s || '');
+function loadId() {
+  const m = /[#&]device=(\d{8})(?:&|$)/.exec(location.hash);
+  try { if (m) { localStorage.setItem(KEY, m[1]); history.replaceState(null, '', location.pathname + location.search); } myId = localStorage.getItem(KEY); } catch (e) { myId = m ? m[1] : null; }
+  if (!goodId(myId)) myId = null;
+}
+function saveId() {
+  const t = $('iDev').value.trim(), s = goodId(t) ? t : qrNumber(t); if (!s) { $('sDev').textContent = 'The device number has exactly 8 digits.'; return; }
+  useId(s);
+}
+function useId(s) {
+  if (isOn()) hangUp();
+  myId = s; trusted = null; try { localStorage.setItem(KEY, s); } catch (e) {} showId();
+}
+function showId() {
+  $('sDev').textContent = myId ? `Device ${myId}. Close the iGPSPORT app first.` : 'First, choose your device.';
+  $('iDev').value = myId || ''; $('dDev').open = !myId; $('sumDev').textContent = myId ? 'Change device' : 'Your device'; setUi(isOn());
+}
+// Chromium applies the manufacturer data filter itself. Other browsers might ignore it: there the page must see the number in the device's own broadcast.
+const filterIsSafe = () => !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === 'Chromium'));
+// Manufacturer data as the standard has it (Map: company -> DataView) or as other browsers might give it: plain object, text keys, bytes, hex or base64, company number first.
+function bytesOf(v) {
+  if (v == null) return null;
+  if (ArrayBuffer.isView(v)) return new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+  if (Object.prototype.toString.call(v) === '[object ArrayBuffer]') return new Uint8Array(v);
+  if (Array.isArray(v)) return Uint8Array.from(v);
+  if (typeof v === 'string') {
+    const h = v.replace(/^0x|[\s:<>-]/g, ''); if (h.length % 2 === 0 && /^[0-9a-f]+$/i.test(h)) return Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16));
+    try { return Uint8Array.from(atob(v), c => c.charCodeAt(0)); } catch (e) { return null; }
+  }
+  if (v.buffer) return bytesOf(v.buffer);
+  const k = Object.keys(v); return k.length && k.every(x => /^\d+$/.test(x)) ? Uint8Array.from(k, x => v[x]) : null;
+}
+const entriesOf = d => !d ? [] : ArrayBuffer.isView(d) || Array.isArray(d) || typeof d !== 'object' || Object.prototype.toString.call(d) === '[object ArrayBuffer]' ? [[null, d]] : typeof d.forEach === 'function' ? (() => { const l = []; d.forEach((v, k) => l.push([k, v])); return l; })() : Object.entries(d);
+function advId(d) {
+  for (const [k, v] of entriesOf(d)) {
+    let b = bytesOf(v); if (!b) continue;
+    const named = k != null && (Number(k) === MAKER || /^(0x0*|00)73$/i.test(String(k)));      // '115', 115, '0x0073', '0073'
+    if (b.length >= 12 && b[0] === MAKER && b[1] === 0) b = b.subarray(2); else if (!named) continue;
+    const t = String.fromCharCode(...b.subarray(0, 8)); if (b.length >= 10 && goodId(t) && b[8] === 0xff && b[9] === 0x43) return t;      // exactly as a BSC500 sends it
+  }
+  return null;
+}
+function shape(v, deep = 0) {   // for the log: what the browser hands over
+  if (v === null || typeof v !== 'object') return typeof v === 'string' ? JSON.stringify(v.slice(0, 60)) : String(v);
+  const b = ArrayBuffer.isView(v) || Object.prototype.toString.call(v) === '[object ArrayBuffer]' ? bytesOf(v) : null, n = Object.prototype.toString.call(v).slice(8, -1);
+  if (b) return n + '<' + Array.from(b.subarray(0, 24), x => x.toString(16).padStart(2, '0')).join(' ') + '>';
+  return n + '{' + (deep > 2 ? '…' : entriesOf(v).slice(0, 12).map(([k, x]) => k + ': ' + shape(x, deep + 1)).join(', ')) + '}';
+}
+// The number in the broadcast of exactly this device object; null when the browser cannot tell.
+async function broadcastId(d, ms = 15000, atOnce = null) {
+  const bt = navigator.bluetooth, way = d.watchAdvertisements ? 'watchAdvertisements' : bt.requestLEScan ? 'requestLEScan' : null; if (!way) return null;
+  const stop = new AbortController(), from = way === 'watchAdvertisements' ? d : bt; let scan = null, n = 0;
+  try {
+    return await new Promise((resolve, reject) => {
+      from.addEventListener('advertisementreceived', e => {
+        if (from === bt && !(e.device && (e.device === d || (d.id && e.device.id === d.id)))) return;      // a scan hears every device: only the chosen one counts
+        n++; const s = advId(e.manufacturerData);
+        if (!s && n <= 3) { const f = []; for (const k in e) if (!(k in Event.prototype) && k !== 'device' && typeof e[k] !== 'function') f.push(k + ' = ' + shape(e[k])); log('broadcast ' + n + ':', 'manufacturerData = ' + shape(e.manufacturerData), '|', f.join(' | ').slice(0, 900)); }
+        if (s) { if (atOnce) { const f = atOnce; atOnce = null; f(s); } resolve(s); } }, { signal: stop.signal });
+      setTimeout(() => resolve(null), ms);
+      if (from === d) Promise.resolve(d.watchAdvertisements({ signal: stop.signal })).catch(reject);
+      else Promise.resolve(bt.requestLEScan({ filters: [{ namePrefix: 'BSC500' }], keepRepeatedDevices: true })).then(x => { scan = x; if (stop.signal.aborted && x) x.stop(); }, reject);
+    });
+  } catch (e) { log(way, 'failed:', e.message); return null; } finally { log(way + ':', n, 'broadcasts of the chosen device heard'); stop.abort(); if (scan) scan.stop(); }
+}
+
+// QR code of the Pair Phone page: https://connect.igpsport.com/qrcode?...&mtf=31_32_... (character codes of the 8 digits). The link is only read, never opened.
+function qrNumber(text) {
+  let u; try { u = new URL(text); } catch (e) { return null; }
+  const m = u.protocol === 'https:' && u.hostname === 'connect.igpsport.com' && u.pathname === '/qrcode' ? u.searchParams.get('mtf') : null;
+  return m && /^3\d(_3\d){7}$/.test(m) ? m.split('_').map(h => h[1]).join('') : null;
+}
+let qrLib = null, camRun = 0;
+const loadQr = () => qrLib = qrLib || new Promise((resolve, reject) => {
+  const s = document.createElement('script'); s.src = 'jsqr.js'; s.onload = () => resolve(window.jsQR);
+  s.onerror = () => { qrLib = null; reject(new Error('jsqr.js is missing next to this page')); }; document.head.append(s);
+});
+function readQr(jsQR, src, w, h, size) {   // shrinking also removes the stripes that photos of screens have
+  const k = Math.min(1, size / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height);
+  const r = jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height); return r && r.data;
+}
+function qrFound(text) {   // true when it was the right kind of code
+  const n = qrNumber(text); if (!n) { $('sQr').textContent = 'That is a QR code, but not the one from the BSC500 Pair Phone page.'; return false; }
+  useId(n); $('sQr').textContent = `Device number ${n} saved.`; $('dDev').open = true; return true;
+}
+function stopCam() { camRun++; const v = $('cam'); if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop()); v.srcObject = null; $('scan').hidden = true; $('bScan').disabled = false; }
+async function scanCam() {
+  stopCam(); const run = camRun; $('bScan').disabled = true; $('sQr').textContent = '';
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no camera access');
+    const jsQR = await loadQr(), st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
+    if (run !== camRun) { st.getTracks().forEach(t => t.stop()); return; }
+    const v = $('cam'); v.srcObject = st; $('scan').hidden = false; await v.play(); $('sQr').textContent = 'Point the camera at the QR code on the BSC500.';
+    for (let i = 0; run === camRun; i++) {
+      if (v.videoWidth) { const t = readQr(jsQR, v, v.videoWidth, v.videoHeight, [640, 900, 480][i % 3]); if (t && qrFound(t)) { stopCam(); return; } }
+      await new Promise(r => setTimeout(r, 120));
+    }
+  } catch (e) {
+    if (run !== camRun) return;
+    stopCam(); $('sQr').textContent = `The camera cannot be used here (${e.message}). Take a photo of the code and choose "Use a photo", or type the number.`;
+  }
+}
+async function scanPhoto(file) {
+  stopCam(); $('sQr').textContent = 'Reading the photo…';
+  try {
+    const jsQR = await loadQr(), b = await createImageBitmap(file); let other = false;
+    for (const size of [1000, 700, 1400, 500, 2000]) { const t = readQr(jsQR, b, b.width, b.height, size); if (t) { if (qrFound(t)) return; other = true; } }
+    if (!other) $('sQr').textContent = 'No QR code found in that photo. Hold the camera straight and close enough that the code fills most of the picture.';
+  } catch (e) { $('sQr').textContent = 'The photo could not be read: ' + e.message; }
+}
+
+const why = e => e === undefined || e === null ? 'no reason given' : typeof e !== 'object' ? String(e) : [e.name, e.code, e.message || 'no message'].filter(x => x !== undefined && x !== '').join(' ');
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const inTime = (p, ms, what) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(what + ': no answer in ' + ms / 1000 + ' s')), ms); })]).finally(() => clearTimeout(t)); };
+const CONN = { wait: 700, again: 1500, limit: 20000, asks: 1, ask: 3000, off: 2500 };
+// Once the number was seen in its broadcast, the browser's own identifier of the device is kept (iPhones give each device a fixed one): later the page need not listen first.
+const KNOWN = 'bsc500-known';
+const longId = d => typeof d.id === 'string' && d.id.length >= 16 ? d.id : null;
+function isKnown(d, id) { try { const k = JSON.parse(localStorage.getItem(KNOWN)); return !!(k && longId(d) && k.number === id && k.id === d.id); } catch (e) { return false; } }
+function keepKnown(d, id) { if (longId(d)) try { localStorage.setItem(KNOWN, JSON.stringify({ number: id, id: d.id })); } catch (e) {} }
+// Bluefy's disconnect() does nothing while it believes the device is not connected, so a half-open connection stays and blocks the next try. Its flag is an ordinary field: set it, then disconnect.
+async function forceOff(d) {
+  if (filterIsSafe()) return;
+  try { if (!d.gatt.connected) d.gatt.connected = true; } catch (e) {}
+  try { d.gatt.disconnect(); } catch (e) { log('closing:', why(e)); }
+  await pause(CONN.off); try { if (d.gatt.connected) d.gatt.connected = false; } catch (e) {}
+}
+// Bluefy can hold a connection although connect() reports an error: ask that connection for the first service before giving up.
+async function openAnyway(x, e) {
+  explain(x); let last = null; $('info').textContent = 'The browser reports an error. Checking whether the connection works anyway (about 15 seconds)…';
+  for (let k = 0; k < CONN.asks; k++) {
+    await pause(CONN.again);
+    try { await inTime(x.gatt.getPrimaryService(uuid(1, CH[0])), CONN.ask, 'first service'); log('the connection works in spite of the error'); openDev = x; return x.gatt; } catch (f) { last = f; }
+  }
+  log('asked that connection for a service:', why(last), '| connected', !!x.gatt.connected); throw e;
+}
+// How this browser does it, for the log: names and source text of its own Bluetooth functions.
+let explained = false;
+function explain(d) {
+  if (explained || filterIsSafe()) return; explained = true;
+  const names = o => { const l = new Set(); for (let p = o; p && p !== Object.prototype && p !== EventTarget.prototype; p = Object.getPrototypeOf(p)) for (const k of Object.getOwnPropertyNames(p)) l.add(k); return [...l].join(' '); };
+  const src = (n, f) => log(n + ':', typeof f === 'function' ? Function.prototype.toString.call(f).replace(/\s+/g, ' ').slice(0, 1500) : typeof f);
+  try { log('--- for the developer'); log('bluetooth:', names(navigator.bluetooth)); log('device:', names(d)); log('gatt:', names(d.gatt)); src('connect', d.gatt.connect); src('disconnect', d.gatt.disconnect); src('getPrimaryService', d.gatt.getPrimaryService); log('--- end'); } catch (e) { log('explain:', why(e)); }
+}
+function explainChannel(c) {
+  if (filterIsSafe() || explainChannel.done) return; explainChannel.done = true;
+  const src = (n, f) => log(n + ':', typeof f === 'function' ? Function.prototype.toString.call(f).replace(/\s+/g, ' ').slice(0, 1500) : typeof f);
+  try { const { n, s } = nt[c]; log('--- for the developer'); const P = n.properties || {}; log('notify characteristic', n.uuid, 'notify', !!P.notify, 'of service', n.service && n.service.uuid);
+    src('getCharacteristic', s.getCharacteristic); for (const k of ['startNotifications', 'stopNotifications', 'writeValue', 'writeValueWithResponse', 'writeValueWithoutResponse', 'addEventListener', 'dispatchEvent']) src(k, n[k]); log('--- end'); } catch (e) { log('explain:', why(e)); }
+}
+// Bluefy often answers just "2" without a reason, so three different ways. Only ever the device that was checked.
+async function openGatt(d, id, listened) {
+  const ways = [['plain', async () => [d, d.gatt.connect()]]];
+  if (filterIsSafe()) ways.push(ways[0], ways[0]);
+  else {
+    ways.push(['while its broadcast is heard', async () => { let p = null; const s = await broadcastId(d, 10000, n => { if (n === id) { p = d.gatt.connect(); p.catch(() => {}); } }); if (s !== id || !p) throw new Error('broadcast not heard'); return [d, p]; }]);
+    ways.push(['device from getDevices', async () => { const l = navigator.bluetooth.getDevices ? await navigator.bluetooth.getDevices() : [], x = l.find(q => longId(q) && q.id === d.id); log('getDevices:', l.length, 'devices, same one:', !!x); if (!x) throw new Error('not in the list'); return [x, x.gatt.connect()]; }]);
+  }
+  for (let i = 0; i < ways.length; i++) {
+    const [name, go] = ways[i]; let x = d, step = 'connect';
+    $('info').textContent = `This is your device. Connecting (try ${i + 1} of ${ways.length})…`;
+    try {
+      await forceOff(d); let g, p; [x, p] = await go();
+      try { g = await inTime(p, CONN.limit, 'connect'); } catch (e) {
+        log('connect reported:', why(e), '| connected', !!x.gatt.connected); g = await openAnyway(x, e);
+      }
+      g = g && g.getPrimaryService ? g : x.gatt; step = 'first service';
+      await inTime(g.getPrimaryService(uuid(1, CH[0])), CONN.limit, 'first service'); log('connection open:', name); return [x, g];
+    } catch (e) {
+      log(`try ${i + 1} (${name}), ${step}:`, why(e), '| connected', !!x.gatt.connected); if (filterIsSafe()) { try { x.gatt.disconnect(); } catch (e2) {} } else await forceOff(x);
+      await pause(CONN.again); if (id !== myId) throw new Error('the device number was changed');
+    }
+  }
+  $('info').textContent = 'This is your device, but the connection failed. ' + (listened && isKnown(d, id) ? 'Please reload this page and tap Connect again: it now knows your device and connects without listening first.' : 'Is the phone or another app already connected to it?');
+  throw new Error('no connection after ' + ways.length + ' tries');
+}
+async function connect() {
+  $('bConnect').disabled = true; try { await connectNow(); } finally { setUi(isOn()); }
+}
+async function connectNow() {
+  trusted = null; openDev = null; wr = {}; const id = myId;
+  if (!goodId(id)) throw new Error('enter your device number first');
+  // Chrome offers only the device with this number. Bluefy's list stayed empty with that filter, so elsewhere: by name, and the number is checked below before any connection.
+  const safe = filterIsSafe(), bt = navigator.bluetooth;
+  if (!safe) log('page version', VERSION, '| browser:', navigator.userAgent, '| getDevices', !!bt.getDevices, '| requestLEScan', !!bt.requestLEScan);
+  let d = await bt.requestDevice({ filters: [safe ? { manufacturerData: [{ companyIdentifier: MAKER, dataPrefix: enc(id) }] } : { namePrefix: 'BSC500' }],
+    optionalServices: CH.map(c => uuid(1, c)) });
+  const known = isKnown(d, id); let listened = false;
+  if (!safe) log('identifier:', longId(d) ? 'long' : JSON.stringify(d.id), '| known from before:', known);
+  if (!safe && !known) {
+    log('chosen:', d.name || '?', '| watchAdvertisements', !!d.watchAdvertisements);
+    $('info').textContent = 'Checking that this is your device…'; const seen = await broadcastId(d);
+    if (seen !== id) { $('info').textContent = seen ? 'That is a different BSC500. Nothing was sent to it.' : 'This browser cannot confirm that it is your device, so nothing was sent. Chrome or Edge on a computer or Android can.'; return; }
+  }
+  if (id !== myId) throw new Error('the device number was changed');
+  if (!safe && !known) { listened = true; keepKnown(d, id); await pause(CONN.wait); }
+  let gatt; [d, gatt] = await openGatt(d, id, listened); dev = d; if (id !== myId) { d.gatt.disconnect(); throw new Error('the device number was changed'); }
+  trusted = d;
+  const own = d; if (!d.bsc500Seen) { d.bsc500Seen = true; d.addEventListener('gattserverdisconnected', () => { if (again || own !== dev || !trusted) return; log('disconnected'); trusted = null; openDev = null; setUi(false); $('info').textContent = 'Disconnected.'; }); }
+  nt = {}; got = {}; confirmed = false; link = gatt; acked = {}; via = filterIsSafe() ? null : '9e';
+  for (const c of CH) { try { await openChannel(c); } catch (e) { log('channel', c, 'unavailable:', why(e)); } }
+  const info = dev.name || 'BSC500';
+  $('info').textContent = info;
+  log('connected', Object.keys(wr).join(','));
+  setUi(true);
+  if (wr['9e']) placeJob('Reading', async () => `${(await readPlaces()).length} of 20 places used`);
+}
+
+let nt = {}, got = {}, confirmed = false, link = null, via = null, again = false;      // notify characteristics (kept, so that they stay alive), packets received per channel, writes with response
+async function openChannel(c) {
+  if (nt[c]) nt[c].n.removeEventListener('characteristicvaluechanged', nt[c].f);
+  const s = await link.getPrimaryService(uuid(1, c)), w = await s.getCharacteristic(uuid(2, c)), n = await s.getCharacteristic(uuid(3, c));
+  const f = e => { got[c] = (got[c] || 0) + 1; onNotify(c, bytesOf(e.target.value).slice()); };
+  rx[c] = new Uint8Array(0); wr[c] = w; nt[c] = { n, f, s }; n.addEventListener('characteristicvaluechanged', f); await n.startNotifications();
+}
+const off = async c => { if (nt[c] && nt[c].n.stopNotifications) await nt[c].n.stopNotifications(); };
+// The BSC500 accepts any request on any channel (tested 2027-01-01) and answers on the channel of the service. In Bluefy only requests on 9e were answered, so there everything goes to 9e (via).
+// Other ways to open a channel, tried one after the other with a request that only reads.
+const REPAIR = [
+  ['plain', async () => {}],
+  ['on its own channel', async () => { via = null; }],
+  ['notifications off and on', async c => { via = '9e'; await off(c); rx[c] = new Uint8Array(0); await nt[c].n.startNotifications(); }],
+  ['write with response', async () => { confirmed = true; }],
+  ['new connection, this channel first', async c => {
+    const d = dev; confirmed = false; via = null; again = true;
+    try { trusted = null; hangUp(); await pause(CONN.again); const [x, g] = await openGatt(d, myId, true); dev = x; link = g; nt = {}; wr = {}; await openChannel(c); trusted = x; } finally { again = false; } }, 60000],
+];
+// Does a write on this channel arrive at all? Asked with the ride list: the BSC500 accepts it on every channel and only reads. Needed before file transfers in Bluefy.
+let acked = {};                       // channels that need writes with response
+async function ownChannel(ch) {
+  if (filterIsSafe()) return;
+  const ways = [
+    ['plain', async () => {}], ['write with response', async () => { acked[ch] = true; }], ['channel opened again', async () => { acked = {}; await openChannel(ch); }],
+    ['new connection, this channel first', async () => { const d = dev; acked = {}; again = true;
+      try { trusted = null; hangUp(); await pause(CONN.again); const [x, g] = await openGatt(d, myId, true); dev = x; link = g; nt = {}; wr = {}; await openChannel(ch); if (!wr['7e']) await openChannel('7e'); trusted = x; } finally { again = false; } }, 60000],
+    ['  the same, write with response', async () => { acked[ch] = true; }]];
+  for (const [name, prep, limit = 8000] of ways) {
+    try { await inTime(prep(), limit, name); if (!trusted) break; const w = waitFor(h => h.type === 1 && h.svc === 6, repairMs); w.catch(() => {}); await send(ch, actList(), true); await w;
+      log('channel', ch, 'WORKS with:', name); await openRest(); return; } catch (e) { log('channel', ch, 'silent:', name + ':', why(e)); }
+  }
+  acked = {}; await openRest(); setUi(isOn()); throw new Error('this browser does not get through on the channel for files. No file request was sent');
+}
+async function openRest() { if (trusted) for (const c of CH) if (!wr[c]) try { await inTime(openChannel(c), 5000, c); } catch (e) { log('channel', c + ':', why(e)); } }
+let repairMs = 6000;
+async function askRepairing(ch, bytes, match) {
+  let own = dev;
+  for (let i = 0; i < REPAIR.length; i++) {
+    const [name, prep, limit = 8000] = REPAIR[i]; if (!trusted || dev !== own) throw new Error('disconnected');
+    try { if (i) $('info').textContent = `No answer yet, trying another way (${i} of ${REPAIR.length - 1})…`; await inTime(prep(ch), limit, name); own = dev; const a = await request(ch, bytes, match, repairMs);
+      if (i) { log('ANSWERED with:', name); $('info').textContent = dev.name || 'BSC500'; for (const c of CH) if (!wr[c]) try { await inTime(openChannel(c), 5000, c); } catch (e) { log('channel', c + ':', why(e)); } } return a;
+    } catch (e) { log('no answer:', name + ':', why(e), '| packets so far', JSON.stringify(got), '| waiting bytes', rx[ch] ? rx[ch].length : '-'); }
+    if (!i) explainChannel(ch);
+    if (filterIsSafe()) break;
+  }
+  confirmed = false; if (!filterIsSafe()) via = '9e'; if (trusted && dev === own) { $('info').textContent = dev.name || 'BSC500'; if (!filterIsSafe()) for (const c of CH) try { await inTime(openChannel(c), 5000, c); } catch (e) { log('channel', c + ':', why(e)); } }
+  throw new Error('no answer from the device');
+}
+
+let sending = Promise.resolve();   // one frame at a time
+function send(ch, bytes, own) { const p = sending.then(() => sendNow(ch, bytes, own)); sending = p.catch(() => {}); return p; }
+let sentBytes = 0;
+async function sendNow(ch, bytes, own) {
+  if (!dev || trusted !== dev) throw new Error('not connected to your device');
+  // File transfers (marker 0x55: ride download, 0xAA: course) only on the channel of their service: a download request on 9e RESTARTS the BSC500 (2027-01-01).
+  const file = bytes[3] === 0x55 || bytes[3] === 0xAA; if (file && ch !== (bytes[1] === 6 ? '7e' : '6e')) throw new Error('file transfer on the wrong channel');
+  if (!own && !file && via && wr[via]) ch = via; const c = wr[ch]; if (!c) throw new Error('no channel ' + ch);
+  const n = Math.max(20, +$('chunk').value || 20), P = c.properties || {}, t0 = Date.now();
+  log(`sending on ${ch}: svc ${bytes[1].toString(16)}, ${bytes.length} B (write ${!!P.write}, without response ${!!P.writeWithoutResponse}, notify ${!!P.notify})`);
+  // long data at full speed did not arrive complete from Bluefy, and writes with response are rejected there (2): a short pause after each packet
+  const paced = !filterIsSafe() && bytes.length > 8 * n;
+  for (let i = 0; i < bytes.length; i += n) {
+    const part = bytes.slice(i, i + n);      // a copy, not a view: Bluefy sends the whole buffer behind a view, so no piece of a long message arrived as such
+    if (trusted !== dev) throw new Error('disconnected');
+    if (confirmed || acked[ch]) await (c.writeValueWithResponse ? c.writeValueWithResponse(part) : c.writeValue(part));
+    else if (c.writeValueWithoutResponse && c.properties.writeWithoutResponse) await c.writeValueWithoutResponse(part);
+    else await c.writeValue(part);
+    sentBytes = i + part.length; if (paced) await pause(paceMs);
+    if (send.progress) send.progress(Math.min(i + n, bytes.length), bytes.length);
+  }
+  log(`sent on ${ch} in ${Date.now() - t0} ms`);
+}
+
+function onNotify(ch, data) {
+  if (download && ch === '7e') { try { feedDownload(data); } catch (e) { log('download:', why(e)); } return; }
+  rx[ch] = cat(rx[ch], data);
+  while (rx[ch].length >= 20) {
+    const h = parseHeader(rx[ch]);
+    if (!h.ok) { log(ch, 'bad header', hex(rx[ch].subarray(0, 20))); rx[ch] = new Uint8Array(0); return; }
+    const need = h.type === 1 ? 20 + h.len : 20;
+    if (rx[ch].length < need) return;
+    const f = rx[ch].subarray(0, need); rx[ch] = rx[ch].slice(need);
+    onFrame(ch, h, f.subarray(20));
+  }
+}
+
+const asked = new Set();
+function onFrame(ch, h, pb) {
+  if (h.type === 2) log(`ack svc ${h.svc.toString(16)} [2]=${h.b2} [4]=${h.b4} status ${h.status}`);
+  else if (h.type === 3) { const k = h.svc + '/' + h.b2; if (!asked.has(k)) log(`device request svc ${h.svc.toString(16)} [2]=${h.b2} [4]=${h.b4} (repeats not shown)`); asked.add(k); onRequest(h); }
+  else log(`frame svc ${h.svc.toString(16)} [4]=${h.b4} ${pb.length} B`);
+  for (const w of waiters.slice()) if (w.match(h, pb)) { waiters.splice(waiters.indexOf(w), 1); w.resolve({ h, pb }); }
+}
+function waitFor(match, ms) {
+  return new Promise((resolve, reject) => {
+    const w = { match, resolve };
+    waiters.push(w);
+    setTimeout(() => { const i = waiters.indexOf(w); if (i >= 0) { waiters.splice(i, 1); reject(new Error('timeout')); } }, ms);
+  });
+}
+
+function onRequest(h) {
+  if (h.svc === 3 && h.b2 === 2 && $('cAutoWx').checked && !transfer) pushWeather().catch(e => log('weather:', e.message));
+  if (h.svc === 3 && h.b2 === 5) log('device asks for GNSS aiding (EPO) files: not supported by this page');
+}
+
+// ------------------------------------------------------------------ features
+async function uploadCourse() {
+  const f = $('fCourse').files[0]; if (!f) return;
+  const m = /^(.*)\.(gpx|fit|tcx|cnx)$/i.exec(f.name);
+  if (!m) { $('sUpload').textContent = 'Only .gpx .fit .tcx .cnx'; return; }
+  if (f.size > 8 * 1024 * 1024) { $('sUpload').textContent = 'File too large'; return; }
+  const name = m[1].replace(/[\\/:*?"<>|]/g, '_').slice(0, 60), ext = m[2].toLowerCase();
+  const data = new Uint8Array(await f.arrayBuffer());
+  if (download || filing) return; filing = true; $('sUpload').textContent = 'Checking the connection…';
+  try { await ownChannel('6e'); } catch (e) { $('sUpload').textContent = 'Failed: ' + why(e); return; } finally { filing = false; }
+  const id = Math.floor(Date.now() / 1000) & 0x7fffffff;
+  const stream = courseStream(data, name, ext, id, $('cNav').checked);
+  const ack = waitFor(h => h.type === 2 && h.svc === 0x15 && h.b4 === 3, 60000 + stream.length / 2);
+  $('pUpload').value = 0; $('pUpload').hidden = false; send.progress = (a, b) => { $('pUpload').value = a / b; };
+  $('sUpload').textContent = filterIsSafe() ? `Sending ${stream.length} B…` : `Sending ${Math.ceil(stream.length / 1024)} KB, at least ${Math.ceil(stream.length / 180 * paceMs / 1000)} s. Keep the screen on and this page open.`;
+  try {
+    await send('6e', stream);
+    const { h } = await ack;
+    $('sUpload').textContent = h.status === 0 ? 'Device accepted the course' : `Device answered status ${h.status}`;
+  } catch (e) { ack.catch(() => {}); log('upload failed:', why(e), '| sent', sentBytes, 'of', stream.length, 'B'); $('sUpload').textContent = 'Failed: ' + (why(e) === 'Error timeout' ? 'the device did not confirm the course' : why(e)) + '. Tap Disconnect, then Connect, before anything else.'; }
+  send.progress = null; $('pUpload').hidden = true;
+}
+
+async function listActivities() {
+  const B = ['bList', 'bUpload', 'bWeather']; for (const b of B) $(b).disabled = true; let pb;
+  try { ({ pb } = await askRepairing('7e', actList(), h => h.type === 1 && h.svc === 6)); } catch (e) { throw new Error('ride list: ' + why(e)); } finally { setUi(isOn()); }
+  const d = pbParse(pb), tb = $('tAct').tBodies[0];
+  tb.innerHTML = ''; $('rides').hidden = false;
+  if (!(d[3] || []).length) tb.insertRow().insertCell().textContent = 'No rides yet';
+  for (const e of d[3] || []) {
+    const f = pbParse(e), id = f[1][0], v = f[2] ? f[2][0] : '';
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = new Date((id + FIT_EPOCH) * 1000).toISOString().replace('T', ' ').slice(0, 19);
+    tr.insertCell().textContent = v ? Math.ceil(v / 1024) + ' KB' : '';
+    const c = tr.insertCell();
+    const bd = document.createElement('button'); bd.textContent = 'Download'; bd.onclick = () => guard(alone(() => downloadActivity(id)))(); c.append(bd);
+    const bx = document.createElement('button'); bx.textContent = 'Delete'; bx.onclick = () => deleteActivity(id, tr); bx.className = 'del'; bx.hidden = !$('cDel').checked; c.append(bx);
+  }
+  log(`${(d[3] || []).length} activities`);
+}
+
+function feedDownload(chunk) {
+  const D = download;
+  if (!D.info) {
+    D.buf = cat(D.buf, chunk);
+    if (D.buf.length < 20) return;
+    const h = parseHeader(D.buf);
+    if (h.type === 2) { log('download refused, status', h.status); clearTimeout(D.timer); D.reject(new Error('device status ' + h.status)); download = null; return; }
+    if (D.buf.length < 24) return;
+    const n = (D.buf[22] << 8) | D.buf[23];
+    if (D.buf.length < 24 + n) return;
+    const f = pbParse(D.buf.subarray(24, 24 + n));
+    D.info = { size: f[1][0], crc: f[8] ? f[8][0] >>> 0 : null }; log('download: file of', D.info.size, 'B announced');
+    D.parts = [D.buf.slice(24 + n)]; D.got = D.parts[0].length;
+  } else { D.parts.push(chunk); D.got += chunk.length; }
+  $('pDown').value = D.got / D.info.size;
+  clearTimeout(D.timer); D.timer = setTimeout(() => { download = null; D.reject(new Error(`stopped at ${D.got} of ${D.info.size} B`)); }, 15000);
+  if (D.got >= D.info.size) {
+    clearTimeout(D.timer); download = null;
+    const data = cat(...D.parts).subarray(0, D.info.size);
+    D.resolve({ data, crcOk: D.info.crc === null || crc32(data) === D.info.crc });
+  }
+}
+
+let filing = false;
+async function downloadActivity(id) {
+  if (download || filing) return; filing = true; $('sDown').textContent = 'Checking the connection…';
+  try { await ownChannel('7e'); } catch (e) { $('sDown').textContent = 'Failed: ' + why(e); return; } finally { filing = false; }
+  const name = new Date((id + FIT_EPOCH) * 1000).toISOString().slice(0, 19).replace(/[T:]/g, '-') + '.fit';
+  const p = new Promise((resolve, reject) => { download = { buf: new Uint8Array(0), resolve, reject, info: null }; });
+  download.timer = setTimeout(() => { if (download) { download.reject(new Error('no answer')); download = null; } }, 15000);
+  $('pDown').value = 0; $('pDown').hidden = false; saved = null; unsaved = false; $('bSave').hidden = true; $('sDown').textContent = 'Downloading ' + name; log('download:', name);
+  try {
+    await send('7e', actDownload(id));
+    const { data, crcOk } = await p;
+    if (!crcOk) throw new Error('the file arrived damaged, please try again');
+    log('download: complete, checksum ok'); unsaved = true; saved = new File([data], name, { type: 'application/octet-stream' });
+    $('sDown').textContent = `${name}: ${data.length} bytes, checksum ok`; $('bSave').hidden = false; if (filterIsSafe()) await saveFile();
+  } catch (e) { log('download failed:', why(e)); $('sDown').textContent = 'Failed: ' + why(e); }
+  $('pDown').hidden = true; setUi(isOn());
+}
+// On the iPhone the share sheet only opens directly after a tap, hence the button.
+let saved = null, unsaved = false;
+async function saveFile() {
+  const file = saved; if (!file) return;
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); log('save: shared'); }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); log('save: as a browser download'); }
+    unsaved = false; setUi(isOn());
+  } catch (e) { log('save:', why(e)); if (!e || e.name !== 'AbortError') $('sDown').textContent = 'Could not save: ' + why(e); }
+}
+
+async function deleteActivity(id, tr) {
+  if (!confirm('Delete this activity from the device?')) return;
+  const ack = waitFor(h => h.type === 2 && h.svc === 6 && h.b4 === 5, 10000);
+  await send('7e', actDelete(id));
+  try { const { h } = await ack; if (h.status === 0) tr.remove(); log('delete status', h.status); } catch (e) { log('delete:', e.message); }
+}
+
+// ---- places
+let places = [], placesKnown = false;
+async function request(ch, bytes, match, ms = 8000) { const w = waitFor(match, ms); w.catch(() => {}); await send(ch, bytes); return w; }
+async function readPlaces() {
+  const { pb } = await request('9e', placesList(), h => h.type === 1 && h.svc === 0x0d);
+  places = parsePlaces(pb); placesKnown = true; showPlaces(); return places;
+}
+async function placeCmd([op, f]) {
+  const { h } = await request('9e', f, h => h.type === 2 && h.svc === 0x0d && h.b4 === op);
+  if (h.status) throw new Error(h.status === 4 ? 'the device is full (20 places)' : 'device status ' + h.status);
+}
+let placeBusy = false;
+async function placeJob(text, job) {
+  if (placeBusy) return; placeBusy = true; setUi(true); $('sPl').textContent = text + '…';
+  try { $('sPl').textContent = await job(); } catch (e) { $('sPl').textContent = 'Failed: ' + e.message; await readPlaces().catch(() => {}); }
+  finally { placeBusy = false; setUi(isOn()); }
+}
+const same = (a, b) => Math.abs(a.lat - b.lat) < 2e-7 && Math.abs(a.lon - b.lon) < 2e-7 && a.name === b.name;
+async function editPlace(p, neu) {           // the list is read again first: it may have changed on the device
+  const l = await readPlaces(), k = l.findIndex(q => same(p, q)); if (k < 0) throw new Error('that place is no longer on the device');
+  const want = l.filter((q, i) => i !== k).concat(neu ? [neu] : []);
+  try { for (const o of placeOps(l, k, neu)) await placeCmd(o); }
+  finally {
+    const now = (await readPlaces()).slice(), lost = want.filter(w => { const i = now.findIndex(q => same(w, q)); if (i >= 0) now.splice(i, 1); return i < 0; });
+    for (const w of lost) { log('missing, sending again:', w.name, w.lat, w.lon); await placeCmd([3, placeFrame(3, w, freshId())]); }
+    if (lost.length) await readPlaces();
+  }
+}
+const sendPlace = () => placeJob('Sending', async () => {
+  const p = { ...mapCentre(), name: placeName($('iName').value) };
+  await placeCmd([3, placeFrame(3, p, freshId())]);
+  const ok = (await readPlaces()).some(q => same(q, { ...p, lat: Math.round(p.lat * 1e7) / 1e7, lon: Math.round(p.lon * 1e7) / 1e7 }));
+  if (!ok) throw new Error('the device accepted it, but it is not in its list'); $('iName').value = '';
+  return `“${p.name}” is on the device`;
+});
+function showPlaces() {
+  const tb = $('tPl').tBodies[0]; tb.innerHTML = '';
+  if (!places.length) tb.insertRow().insertCell().textContent = placesKnown ? 'No places yet' : 'Connect to see them';
+  for (const p of places) {
+    const tr = tb.insertRow(); tr.insertCell().textContent = p.name || '(no name)'; const c = tr.insertCell();
+    const b = (t, f) => { const x = document.createElement('button'); x.textContent = t; x.onclick = f; x.className = 'pl'; x.disabled = placeBusy || transfer; c.append(x); };
+    b('Show', () => { mapGo(p, 15); });
+    b('Rename', () => { const n = prompt('New name', p.name); if (n === null || placeName(n) === p.name) return;
+      placeJob('Renaming', async () => { await editPlace(p, { ...p, name: placeName(n) }); return 'Renamed'; }); });
+    b('Delete', () => { if (confirm(`Delete “${p.name}” from the device?`)) placeJob('Deleting', async () => { await editPlace(p, null); return `“${p.name}” deleted`; }); });
+  }
+  drawMap();
+}
+
+// ---- small tile map (Web Mercator, openstreetmap.org tiles; nothing is loaded before "Show map")
+const M = { on: false, x: 0.2278, y: 0.3822, z: 4, ptr: new Map() };       // x, y: 0..1
+const toXY = p => { const s = Math.min(.9999, Math.max(-.9999, Math.sin(p.lat * Math.PI / 180))); return { x: (p.lon + 180) / 360, y: .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI) }; };
+const mapCentre = () => ({ lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * M.y))) * 180 / Math.PI, lon: M.x * 360 - 180 });
+function drawMap() {
+  const box = $('map'), w = box.clientWidth, h = box.clientHeight, t = $('tiles'); if (!M.on) return;
+  const n = 2 ** M.z, cx = M.x * n * 256, cy = M.y * n * 256, x0 = Math.floor((cx - w / 2) / 256), y0 = Math.floor((cy - h / 2) / 256), keep = new Set();
+  for (let y = y0; y <= Math.floor((cy + h / 2) / 256); y++) for (let x = x0; x <= Math.floor((cx + w / 2) / 256); x++) {
+    if (y < 0 || y >= n) continue;
+    const id = `${M.z}/${x}/${y}`; keep.add(id); let im = t.querySelector(`[data-id="${id}"]`);
+    if (!im) { im = document.createElement('img'); im.dataset.id = id; im.alt = ''; im.referrerPolicy = 'strict-origin-when-cross-origin'; im.src = `https://tile.openstreetmap.org/${M.z}/${(x % n + n) % n}/${y}.png`; t.append(im); }
+    im.style.transform = `translate(${Math.round(x * 256 - cx + w / 2)}px,${Math.round(y * 256 - cy + h / 2)}px)`;
+  }
+  for (const im of [...t.querySelectorAll('img')]) if (!keep.has(im.dataset.id)) im.remove();
+  for (const d of [...t.querySelectorAll('.dot')]) d.remove();
+  for (const p of places) { const q = toXY(p), d = document.createElement('div'); d.className = 'dot'; d.title = p.name; d.style.transform = `translate(${q.x * n * 256 - cx + w / 2}px,${q.y * n * 256 - cy + h / 2}px)`; t.append(d); }
+}
+function mapOn() { M.on = true; $('mapOff').hidden = true; $('mapOff').style.display = 'none'; setUi(isOn()); drawMap(); }
+function mapGo(p, z) { Object.assign(M, toXY(p)); if (z) M.z = z; mapOn(); }
+function zoomBy(d) { const z = Math.min(19, Math.max(2, M.z + d)); if (z !== M.z) { M.z = z; drawMap(); } }
+function mapMove(dx, dy) { const s = 2 ** M.z * 256; M.x = ((M.x - dx / s) % 1 + 1) % 1; M.y = Math.min(.9999, Math.max(.0001, M.y - dy / s)); drawMap(); }
+{
+  const box = $('map'), P = M.ptr; let gap = 0, far = 0;
+  const dist = () => { const [a, b] = [...P.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  box.addEventListener('pointerdown', e => { if (!M.on || e.target.closest('button,a')) return; box.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); far = P.size === 1 ? 0 : 99; if (P.size === 2) gap = dist(); });
+  box.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const dx = e.clientX - o.x, dy = e.clientY - o.y; o.x = e.clientX; o.y = e.clientY; far += Math.hypot(dx, dy);
+    if (P.size === 1) mapMove(dx, dy); else if (P.size === 2) { const g = dist(); if (g > gap * 1.5) { zoomBy(1); gap = g; } else if (g < gap / 1.5) { zoomBy(-1); gap = g; } } });
+  box.addEventListener('pointerup', e => { if (P.size !== 1 || !P.has(e.pointerId) || far > 8) return; const q = box.getBoundingClientRect(); mapMove(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); });       // a tap puts that point under the cross
+  for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, e => P.delete(e.pointerId));
+  box.addEventListener('wheel', e => { if (!M.on) return; e.preventDefault(); zoomBy(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  addEventListener('resize', drawMap);
+}
+async function find() {
+  const t = $('iFind').value.trim(); if (!t) return;
+  const c = findCoords(t); if (c) { closeList(); mapGo(c, 16); return; }
+  if (/^https?:/i.test(t)) { $('sFind').textContent = 'No coordinates in that link. Open it in the maps app, copy the coordinates and paste them here.'; return; }
+  if (found.text !== t) await suggest(); if (found.text === t && found.list.length) pick(found.list[0]);
+}
+// Suggestions while typing: Photon (komoot, OpenStreetMap data). The map area is only sent along once the map is open.
+let found = { text: '', list: [] }, asking = null, typing = 0;
+function label(p) {
+  const street = [p.housenumber, p.street].filter(Boolean).join(' '), name = p.name || street || p.city || p.country || '?';
+  return { name, more: [...new Set([street, p.city || p.county, p.state, p.country])].filter(x => x && x !== name).join(', ') };
+}
+async function suggest() {
+  const t = $('iFind').value.trim(); if (asking) asking.abort(); asking = null;
+  if (t.length < 3 || findCoords(t) || /^https?:/i.test(t)) { closeList(); return; }
+  const me = asking = new AbortController(), l = navigator.language.slice(0, 2), c = mapCentre();
+  const q = new URLSearchParams({ q: t, limit: 5, lang: ['en', 'de', 'fr'].includes(l) ? l : 'en', ...(M.on ? { lat: c.lat.toFixed(2), lon: c.lon.toFixed(2), zoom: Math.min(M.z, 14) } : {}) });
+  let list;
+  try { const a = await fetch('https://photon.komoot.io/api/?' + q, { signal: me.signal }); if (!a.ok) throw new Error('search answered ' + a.status);
+    list = (await a.json()).features.map(f => ({ ...label(f.properties), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] })); }
+  catch (e) { if (me.signal.aborted) return; closeList(); throw e; }
+  if (asking !== me) return;
+  list = list.filter((p, i) => list.findIndex(x => x.name === p.name && x.more === p.more) === i);
+  found = { text: t, list }; const box = $('lFind'); box.replaceChildren(...list.map(p => { const b = document.createElement('button'), m = document.createElement('span'); b.textContent = p.name; m.textContent = p.more; b.append(m); b.onclick = () => pick(p); return b; }));
+  box.hidden = !list.length; $('sFind').textContent = list.length ? '' : 'Nothing found';
+}
+function closeList() { found = { text: '', list: [] }; $('lFind').hidden = true; $('lFind').replaceChildren(); $('sFind').textContent = ''; }
+function pick(p) { clearTimeout(typing); if (asking) asking.abort(); asking = null; closeList(); $('iFind').value = p.name; $('iFind').blur(); $('iName').value = placeName(p.name); mapGo(p, 16); }
+async function here() {
+  const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 20000 }));
+  mapGo({ lat: pos.coords.latitude, lon: pos.coords.longitude }, 16);
+}
+
+const utc = t => t.replace('T', ' ').slice(0, 16);  // Open-Meteo with timezone=GMT gives 'YYYY-MM-DDThh:mm'
+async function pushWeather() {
+  const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { maximumAge: 600000, timeout: 20000 }));
+  const lat = pos.coords.latitude.toFixed(3), lon = pos.coords.longitude.toFixed(3);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=GMT&forecast_days=3` +
+    '&wind_speed_unit=kmh&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m' +
+    '&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,wind_direction_10m' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max';
+  const w = await (await fetch(url)).json();
+  const c = w.current, d = w.daily, hr = w.hourly;
+  const now = Date.parse(c.time + 'Z');
+  let k = hr.time.findIndex(t => Date.parse(t + 'Z') > now); if (k < 0) k = 0;
+  const cur = { temp: Math.round(c.temperature_2m), code: wcode(c.weather_code), lo: Math.round(d.temperature_2m_min[0]),
+    hi: Math.round(d.temperature_2m_max[0]), time: utc(c.time), dir: c.wind_direction_10m, kmh: c.wind_speed_10m };
+  const daily = [0, 1, 2].map(i => ({ code: wcode(d.weather_code[i]), lo: Math.round(d.temperature_2m_min[i]),
+    hi: Math.round(d.temperature_2m_max[i]), pop: d.precipitation_probability_max[i] ?? 0, date: d.time[i] }));
+  const hourly = [0, 1, 2, 3].map(j => ({ code: wcode(hr.weather_code[k + j]), temp: Math.round(hr.temperature_2m[k + j]),
+    pop: hr.precipitation_probability[k + j] ?? 0, time: utc(hr.time[k + j]), dir: hr.wind_direction_10m[k + j], kmh: hr.wind_speed_10m[k + j] }));
+  const ack = waitFor(h => h.type === 2 && h.svc === 3, 10000);
+  await send('6e', frame(3, weatherPb(cur, daily, hourly), { b2: 2, b4: 1 }));
+  try { const { h } = await ack; $('sWx').textContent = `Sent ${cur.temp}°C, device status ${h.status}`; }
+  catch (e) { $('sWx').textContent = 'Sent; no ack: ' + e.message; }
+}
+
+// ---- tabs: one section at a time
+const TABS = ['courses', 'places', 'rides', 'weather']; let tab = 'courses', transfer = false;       // transfer: a course or ride is on its way, other requests wait
+function showTab(t) { tab = t; setUi(isOn()); if (t === 'rides' && $('rides').hidden && isOn() && !transfer) $('bList').click(); }
+function setUi(on) {
+  let fresh = false;
+  // one step at a time: device number, then Connect, then everything else. A downloaded ride stays reachable after a disconnect.
+  $('tabs').hidden = !on; if (!on && unsaved) tab = 'rides';
+  for (const t of TABS) { const show = t === tab && (on || (t === 'rides' && unsaved)), was = !$('p-' + t).hidden; $('p-' + t).hidden = !show; $('t-' + t).setAttribute('aria-selected', t === tab); if (show && !was && t === 'places') fresh = true; }
+  $('bDisconnect').hidden = !on;
+  $('bConnect').hidden = on || !myId; $('sDev').hidden = $('dDev').hidden = on; $('sConn').classList.toggle('on', on); $('spot').hidden = !M.on;
+  $('bDisconnect').disabled = !on; for (const id of ['bUpload', 'bList', 'bWeather']) $(id).disabled = !on || transfer;
+  for (const b of document.querySelectorAll('#tAct button')) b.disabled = !on || transfer;
+  $('bConnect').disabled = on || !myId; $('bPlaces').disabled = !on || placeBusy || transfer; $('bSend').disabled = !on || placeBusy || transfer || !M.on;
+  for (const b of document.querySelectorAll('button.pl')) b.disabled = !on || placeBusy || transfer;
+  if (fresh) drawMap();       // the map has no size while hidden
+}
+const guard = fn => () => fn().catch(e => log('error:', why(e)));
+$('bConnect').onclick = guard(connect);
+$('bDisconnect').onclick = () => { if (!dev) return; hangUp(); trusted = null; setUi(false); $('info').textContent = 'Disconnected.'; };
+$('bPlaces').onclick = () => placeJob('Reading', async () => `${(await readPlaces()).length} of 20 places used`);
+$('bSend').onclick = sendPlace; $('bMap').onclick = mapOn; $('zIn').onclick = () => zoomBy(1); $('zOut').onclick = () => zoomBy(-1);
+const guardF = fn => () => fn().catch(e => { $('sFind').textContent = 'Failed: ' + e.message; });
+$('iFind').oninput = () => { clearTimeout(typing); if (asking) asking.abort(); typing = setTimeout(guardF(suggest), 300); };
+$('bHere').onclick = $('zHere').onclick = guardF(here); $('iFind').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(typing); e.target.blur(); guardF(find)(); } };
+showPlaces();
+$('bDev').onclick = saveId; $('bScan').onclick = scanCam; $('bStop').onclick = stopCam; $('bPhoto').onclick = () => $('fQr').click(); $('fQr').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) scanPhoto(f); };
+$('sVer').textContent = 'Page version ' + VERSION; addEventListener('pagehide', stopCam); loadId(); showId(); addEventListener('hashchange', () => { if (/[#&]device=\d{8}(&|$)/.test(location.hash)) { if (isOn()) hangUp(); trusted = null; loadId(); showId(); } });
+$('bCopy').onclick = () => navigator.clipboard.writeText($('log').textContent).then(() => { $('sCopy').textContent = 'Copied.'; }, () => { $('sCopy').textContent = 'Please select the text and copy it.'; });
+for (const t of TABS) $('t-' + t).onclick = () => showTab(t);
+const alone = fn => async (...a) => { if (transfer) return; transfer = true; setUi(isOn()); try { return await fn(...a); } finally { transfer = false; setUi(isOn()); } };
+$('bUpload').onclick = guard(alone(uploadCourse)); $('fCourse').onchange = e => { $('course').hidden = !e.target.files.length; $('sUpload').textContent = ''; };
+$('cDel').onchange = e => { for (const b of document.querySelectorAll('button.del')) b.hidden = !e.target.checked; };
+$('bList').onclick = guard(listActivities); $('bSave').onclick = saveFile;
+$('bWeather').onclick = guard(pushWeather);
+if (!navigator.bluetooth) { $('info').textContent = 'This browser has no Web Bluetooth. Use Bluefy on iPhone, or Chrome or Edge elsewhere.'; log('no Web Bluetooth'); }
+</script>
+</body>
+</html>
