@@ -111,28 +111,6 @@ span.highlighted {
   transition: all 0.25s ease;
 }
 
-/* slide animation */
-@-webkit-keyframes slide {
-  from {
-    -webkit-transform: translate3d(0, 0, 0);
-            transform: translate3d(0, 0, 0);
-  }
-  to {
-    -webkit-transform: translate3d(-1692px, 0, 0);
-            transform: translate3d(-1692px, 0, 0);
-  }
-}
-@keyframes slide {
-  from {
-    -webkit-transform: translate3d(0, 0, 0);
-            transform: translate3d(0, 0, 0);
-  }
-  to {
-    -webkit-transform: translate3d(-1692px, 0, 0);
-            transform: translate3d(-1692px, 0, 0);
-  }
-}
-
 /* helper classes */
 .split {
   display: -webkit-box;
@@ -187,7 +165,7 @@ span.highlighted {
 /* MOBILE */
 /* about me & project boxes */
 .things-container {
-  padding: 30px 0px;
+  padding: 30px 15px;
 }
 
 .things-container img {
@@ -216,9 +194,6 @@ span.highlighted {
 
 /* experience */
 #wrap {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
   background: rgba(15, 15, 15, 0.85);
 }
 
@@ -232,7 +207,6 @@ span.highlighted {
       -ms-flex-align: center;
           align-items: center;
   z-index: 2;
-  margin: 0 10%;
 }
 
 #parthean {
@@ -278,19 +252,15 @@ span.highlighted {
 }
 
 .experience {
+  width: 100%;
   overflow: hidden;
   position: relative;
   background: #0f0f0f;
 }
 
 .experience .sliding-background {
-  opacity: 0;
-  height: 300px;
-  width: 5076px;
-  -webkit-animation: slide 60s linear infinite;
-          animation: slide 60s linear infinite;
-  -webkit-transition: opacity 0.3s;
-  transition: opacity 0.3s;
+  height: 200px;
+  background-size: cover !important;
 }
 
 .experience .content {
@@ -316,6 +286,7 @@ span.highlighted {
 
 .experience .header {
   padding: 2px 6px;
+  text-align: center;
 }
 
 .experience:hover .header {
@@ -324,10 +295,6 @@ span.highlighted {
   background-repeat: no-repeat;
   -webkit-animation: highlight 0.75s;
           animation: highlight 0.75s;
-}
-
-.experience:hover .sliding-background {
-  opacity: 1;
 }
 
 .footer {
