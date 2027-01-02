@@ -240,6 +240,18 @@ span.highlighted {
   z-index: 2;
 }
 
+#amazonvideos {
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/amazon_logo.png");
+  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/amazon_logo.png");
+  background-position: center;
+}
+
+#alexa {
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/alexa_logo.png");
+  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/alexa_logo.png");
+  background-position: center;
+}
+
 #parthean {
   background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/parthean_color.png");
   background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/parthean_color.png");
