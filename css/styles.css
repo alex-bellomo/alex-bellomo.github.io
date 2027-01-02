@@ -189,7 +189,7 @@ span.highlighted {
 }
 
 .things-container #stufflist h3 {
-  font-size: 1.15rem;
+  font-size: 0.95rem;
   margin: 20px 0 6px;
 }
 
@@ -205,7 +205,7 @@ span.highlighted {
 /* columns stack below this width */
 @media (max-width: 767.98px) {
   .things-container #stufflist {
-    margin-top: 20px;
+    margin-top: 32px;
   }
 }
 
@@ -219,7 +219,7 @@ span.highlighted {
   display: flex;
 }
 
-.things-container #buttons #resumebutton {
+.things-container #buttons .button {
   margin-right: 10px;
 }
 
@@ -357,6 +357,67 @@ span.highlighted {
 
 .video-box video {
   width: 75%;
+}
+
+/* blog */
+.blog {
+  max-width: 720px;
+  min-height: 60vh;
+  color: white;
+}
+
+.blog h2 {
+  margin-bottom: 24px;
+}
+
+/* the first h2 is the page title, later ones are headers in a post */
+.blog h2:not(:first-child), .blog h3 {
+  font-size: 1.15rem;
+  margin: 28px 0 8px;
+}
+
+.blog p, .blog ul, .blog ol {
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.blog ul, .blog ol {
+  padding-left: 24px;
+}
+
+.blog img {
+  margin: 8px 0 24px;
+}
+
+.blog a:not(.button) {
+  color: #ff8fc4;
+}
+
+.blog pre {
+  color: white;
+  background: #1c1c1c;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.blog pre, .blog pre *, .blog code {
+  font-family: monospace !important;
+}
+
+.blog .date {
+  font-size: 0.8rem;
+  color: #c8c8c8;
+  margin-bottom: 4px;
+}
+
+.blog .entry {
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #242424;
+}
+
+.blog .entry h3 {
+  margin-top: 0;
 }
 
 /* DESKTOP */

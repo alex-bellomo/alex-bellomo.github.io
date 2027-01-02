@@ -156,7 +156,7 @@ span.highlighted {
     }
 
     h3 {
-      font-size: 1.15rem;
+      font-size: 0.95rem;
       margin: 20px 0 6px;
     }
 
@@ -171,7 +171,7 @@ span.highlighted {
 
     /* columns stack below this width */
     @media (max-width: 767.98px) {
-      margin-top: 20px;
+      margin-top: 32px;
     }
 
     p {
@@ -182,7 +182,7 @@ span.highlighted {
   #buttons {
     display: flex;
 
-    #resumebutton {
+    .button {
       margin-right: 10px;
     }
   }
@@ -291,6 +291,67 @@ span.highlighted {
 
   video {
     width: 75%;
+  }
+}
+
+/* blog */
+.blog {
+  max-width: 720px;
+  min-height: 60vh;
+  color: white;
+
+  h2 {
+    margin-bottom: 24px;
+  }
+
+  /* the first h2 is the page title, later ones are headers in a post */
+  h2:not(:first-child), h3 {
+    font-size: 1.15rem;
+    margin: 28px 0 8px;
+  }
+
+  p, ul, ol {
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  ul, ol {
+    padding-left: 24px;
+  }
+
+  img {
+    margin: 8px 0 24px;
+  }
+
+  a:not(.button) {
+    color: #ff8fc4;
+  }
+
+  pre {
+    color: white;
+    background: #1c1c1c;
+    border-radius: 5px;
+    padding: 12px;
+  }
+
+  pre, pre *, code {
+    font-family: monospace !important;
+  }
+
+  .date {
+    font-size: 0.8rem;
+    color: #c8c8c8;
+    margin-bottom: 4px;
+  }
+
+  .entry {
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #242424;
+
+    h3 {
+      margin-top: 0;
+    }
   }
 }
 

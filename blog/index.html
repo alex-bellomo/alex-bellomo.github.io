@@ -1,0 +1,49 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+
+<html lang='en'>
+
+<head>
+    <!-- Meta -->
+    <title>Alex Bellomo | Blog</title>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
+    <meta name='author' content='Alex Bellomo'>
+    <meta name='description' content="Alex Bellomo's blog">
+
+    <!-- Bootstrap -->
+    <link rel='stylesheet' href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css'
+        integrity='sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T' crossorigin='anonymous'>
+
+    <!-- Custom CSS -->
+    <link rel='stylesheet' media='all' type='text/css' href='/css/styles.css' />
+</head>
+
+<body>
+    <div class='fadeIn'>
+        <div class="page-break gradient"></div>
+        <div class="container things-container blog">
+            <h2><span class='highlighted'>blog</span></h2>
+
+            <!-- filled in from the .md files in _posts -->
+            {% for post in site.posts %}
+            <div class="entry">
+                <p class="date">{{ post.date | date: "%B %-d, %Y" }}</p>
+                <h3><a href="{{ post.url }}">{{ post.title | escape }}</a></h3>
+                <p>{{ post.excerpt | strip_html | strip | truncatewords: 40 }}</p>
+            </div>
+            {% else %}
+            <p>nothing here yet. check back soon!</p>
+            {% endfor %}
+        </div>
+        <div class="page-break gray"></div>
+        <div class="footer">
+            <a href="/" class="button" id="back">home</a>
+            <a href="mailto:me@alexbellomo.com" class="button">get in touch</a>
+        </div>
+    </div>
+</body>
+
+</html>
