@@ -1,9 +1,18 @@
-# GitHub Pages builds the site with Jekyll. Posts live in _posts as .md files.
-permalink: /blog/:title/
+# GitHub Pages builds the site with Jekyll. Blog posts live in _blog as .md files.
+collections:
+  blog:
+    output: true
+    permalink: /blog/:name/
+
+# show posts as soon as they are pushed, even if dated in the future
+future: true
 
 defaults:
   - scope:
       path: ""
-      type: posts
+      type: blog
     values:
       layout: post
+
+exclude:
+  - _blog/README.md
