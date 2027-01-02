@@ -178,6 +178,10 @@ span.highlighted {
   list-style: none;
 }
 
+.things-container #stufflist h2 {
+  margin-bottom: 14px;
+}
+
 .things-container #stufflist h3 {
   font-size: 1.15rem;
   margin: 20px 0 6px;
