@@ -1,0 +1,9 @@
+# GitHub Pages builds the site with Jekyll. Posts live in _posts as .md files.
+permalink: /blog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

@@ -304,7 +304,8 @@ span.highlighted {
     margin-bottom: 24px;
   }
 
-  h3 {
+  /* the first h2 is the page title, later ones are headers in a post */
+  h2:not(:first-child), h3 {
     font-size: 1.15rem;
     margin: 28px 0 8px;
   }
@@ -324,6 +325,17 @@ span.highlighted {
 
   a:not(.button) {
     color: #ff8fc4;
+  }
+
+  pre {
+    color: white;
+    background: #1c1c1c;
+    border-radius: 5px;
+    padding: 12px;
+  }
+
+  pre, pre *, code {
+    font-family: monospace !important;
   }
 
   .date {

@@ -370,7 +370,8 @@ span.highlighted {
   margin-bottom: 24px;
 }
 
-.blog h3 {
+/* the first h2 is the page title, later ones are headers in a post */
+.blog h2:not(:first-child), .blog h3 {
   font-size: 1.15rem;
   margin: 28px 0 8px;
 }
@@ -390,6 +391,17 @@ span.highlighted {
 
 .blog a:not(.button) {
   color: #ff8fc4;
+}
+
+.blog pre {
+  color: white;
+  background: #1c1c1c;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.blog pre, .blog pre *, .blog code {
+  font-family: monospace !important;
 }
 
 .blog .date {
