@@ -1,39 +1,11 @@
-<!DOCTYPE html>
+---
+layout: default
+back_url: /blog/
+back_text: all posts
+---
+<div class="container things-container blog">
+    <h2><span class="highlighted">{{ page.title | escape }}</span></h2>
+    <p class="date">{{ page.date | date: "%B %-d, %Y" }}</p>
 
-<html lang='en'>
-
-<head>
-    <!-- Meta -->
-    <title>Alex Bellomo | {{ page.title | escape }}</title>
-    <meta charset='utf-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
-    <meta name='author' content='Alex Bellomo'>
-    <meta name='description' content="{{ page.excerpt | strip_html | strip | truncatewords: 40 | escape }}">
-
-    <!-- Bootstrap -->
-    <link rel='stylesheet' href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css'
-        integrity='sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T' crossorigin='anonymous'>
-
-    <!-- Custom CSS -->
-    <link rel='stylesheet' media='all' type='text/css' href='/css/styles.css' />
-</head>
-
-<body>
-    <div class='fadeIn'>
-        <div class="page-break gradient"></div>
-        <div class="container things-container blog">
-            <h2><span class='highlighted'>{{ page.title | escape }}</span></h2>
-            <p class="date">{{ page.date | date: "%B %-d, %Y" }}</p>
-
-            {{ content }}
-        </div>
-        <div class="page-break gray"></div>
-        <div class="footer">
-            <a href="/blog/" class="button" id="back">all posts</a>
-            <a href="mailto:me@alexbellomo.com" class="button">get in touch</a>
-            <a href="/impressum.html" class="button">impressum</a>
-        </div>
-    </div>
-</body>
-
-</html>
+    {{ content }}
+</div>

@@ -1,0 +1,5 @@
+<div class="footer">
+    <a href="{{ page.back_url | default: layout.back_url | default: "/" }}" class="button" id="back">{{ page.back_text | default: layout.back_text | default: "home" }}</a>
+    <a href="mailto:me@alexbellomo.com" class="button">get in touch</a>
+    {% unless page.url == "/impressum.html" %}<a href="/impressum.html" class="button">impressum</a>{% endunless %}
+</div>

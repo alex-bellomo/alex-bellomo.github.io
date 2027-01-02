@@ -1,8 +1,12 @@
-# GitHub Pages builds the site with Jekyll. Blog posts live in _blog as .md files.
+# GitHub Pages builds the site with Jekyll.
+# Blog posts live in _blog and projects in _portfolio, as .md files.
 collections:
   blog:
     output: true
     permalink: /blog/:name/
+  portfolio:
+    output: true
+    permalink: /:name.html
 
 # show posts as soon as they are pushed, even if dated in the future
 future: true
@@ -13,6 +17,11 @@ defaults:
       type: blog
     values:
       layout: post
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: project
 
 exclude:
   - _blog/README.md

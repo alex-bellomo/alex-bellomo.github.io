@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+{% if page.collection == "blog" %}{% assign summary = page.excerpt | strip_html | strip | truncatewords: 40 %}{% endif %}
+{% include head.html description=summary %}
+
+<body>
+    <div class="fadeIn">
+        <div class="page-break gradient" id="top"></div>
+        {{ content }}
+        <div class="page-break gray"></div>
+        {% include footer.html %}
+        {% if page.url == "/" %}<div class="page-break gradient"></div>{% endif %}
+    </div>
+</body>
+
+</html>
