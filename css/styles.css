@@ -26,7 +26,7 @@ body {
   -webkit-box-flex: 1;
       -ms-flex: 1;
           flex: 1;
-  background: url("../assets/images/idk.png");
+  background: url("../assets/images/idk_light.png");
 }
 
 h1, h2, h3, h4, h5 {
@@ -34,7 +34,7 @@ h1, h2, h3, h4, h5 {
 }
 
 p, h1, h2, h3, h4, h5 {
-  color: white;
+  color: #1a1a1a;
 }
 
 p.small {
@@ -124,7 +124,7 @@ span.highlighted {
 /* beautiful buttons :) */
 .button {
   display: inline-block;
-  color: white;
+  color: #1a1a1a;
   font-family: serif;
   font-weight: bold;
   padding-bottom: 4px;
@@ -158,7 +158,7 @@ span.highlighted {
 }
 
 .page-break.gray {
-  background: #242424;
+  background: #dcdcdc;
   height: 1px;
 }
 
@@ -194,7 +194,7 @@ span.highlighted {
 
 /* experience */
 #wrap {
-  background: rgba(15, 15, 15, 0.85);
+  background: rgba(250, 250, 250, 0.85);
 }
 
 .hb {
@@ -210,44 +210,44 @@ span.highlighted {
 }
 
 #parthean {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/parthean_color.png");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/parthean_color.png");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/parthean_color.png");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/parthean_color.png");
   background-position: center;
 }
 
 #moonranger {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/moonranger.jpg");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/moonranger.jpg");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/moonranger.jpg");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/moonranger.jpg");
   background-position: center;
 }
 
 #impactiv {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/impactiv_low.png");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/impactiv_low.png");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/impactiv_low.png");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/impactiv_low.png");
   background-position: top;
 }
 
 #philanthropy {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/philanthropy.jpg");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/philanthropy.jpg");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/philanthropy.jpg");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/philanthropy.jpg");
   background-position: center;
 }
 
 #skisnowboard {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/merch.png");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/merch.png");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/merch.png");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/merch.png");
   background-position: center;
 }
 
 #industry {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/industry.jpg");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/industry.jpg");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/industry.jpg");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/industry.jpg");
   background-position: center;
 }
 
 #scoops {
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.85)), to(rgba(15, 15, 15, 0.85))), url("../assets/images/icecream.jpg");
-  background: linear-gradient(rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85)), url("../assets/images/icecream.jpg");
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(250, 250, 250, 0.85)), to(rgba(250, 250, 250, 0.85))), url("../assets/images/icecream.jpg");
+  background: linear-gradient(rgba(250, 250, 250, 0.85), rgba(250, 250, 250, 0.85)), url("../assets/images/icecream.jpg");
   background-position: center;
 }
 
@@ -255,7 +255,7 @@ span.highlighted {
   width: 100%;
   overflow: hidden;
   position: relative;
-  background: #0f0f0f;
+  background: #fafafa;
 }
 
 .experience .sliding-background {
@@ -291,6 +291,7 @@ span.highlighted {
 
 .experience:hover .header {
   display: inline-block;
+  color: white;
   background: linear-gradient(135deg, #e052a0, #f15d40);
   background-repeat: no-repeat;
   -webkit-animation: highlight 0.75s;
