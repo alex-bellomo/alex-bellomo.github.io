@@ -46,6 +46,8 @@
   th { white-space: nowrap; }
   td button { margin: 0 0 0 4px; padding: 6px 8px; font-size: 14px; }
   .small { font-size: 14px; color: #c8c8c8; }
+  .small ul { margin: 0 0 10px; padding-left: 20px; } .small li { margin: 0 0 6px; }
+  #legal { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #242424; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
   .row input[type=text], .row input[type=search] { flex: 1 1 180px; min-width: 0; }
   progress { width: 100%; height: 8px; margin: 12px 0 4px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: #2a2a2a; }
@@ -140,6 +142,22 @@
   <div class="row"><button id="bCopy">Copy Log</button><span id="sVer" class="small"></span><span id="sCopy" class="small" role="status"></span></div>
   <div id="log"></div>
 </details>
+
+<details><summary class="small">Privacy</summary>
+  <div class="small">
+    <p>There are no ads, analytics or accounts on this page. Your courses, rides and saved places go directly between your browser and your BSC500 over Bluetooth.</p>
+    <p>Some features contact other services, which also receive your IP address:</p>
+    <ul>
+      <li><strong>Search:</strong> what you type goes to <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>, run by Komoot. Once the map is open, the area you are viewing is sent too.</li>
+      <li><strong>Map:</strong> map pictures for the area you view come from OpenStreetMap (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">privacy policy</a>).</li>
+      <li><strong>Weather:</strong> your location, rounded to about 1 km, goes to Open-Meteo (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">terms and privacy</a>).</li>
+      <li><strong>Hosting:</strong> GitHub Pages serves this page (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy statement</a>).</li>
+    </ul>
+    <p>Your device number and a Bluetooth identifier for it are saved only in this browser. Clearing the site's data removes them. Camera pictures are read on your phone or computer and are not uploaded.</p>
+  </div>
+</details>
+
+<p id="legal" class="small">Unofficial, free hobby project. Not affiliated with, endorsed by or supported by iGPSPORT. iGPSPORT and BSC500 are names of their respective owner and are used only to say what this page works with. Use at your own risk: a transfer can fail or restart the device, so back up your rides first and don't use this page while riding.</p>
 </main>
 
 <script>
@@ -261,7 +279,7 @@ let dev = null, wr = {}, rx = {}, waiters = [], download = null;
 
 // ---- one device only. Every BSC500 broadcasts manufacturer data 0x0073 = 8 digits (from its own stored number) + ff 43, readable before any connection.
 // The browser's picker is limited to the owner's number, and nothing is sent to a device that has not passed (sendNow checks `trusted`).
-const VERSION = 17;
+const VERSION = 18;
 let paceMs = 20;      // pause after each packet of long data in Bluefy (180 B: about 8 KB/s)
 const MAKER = 0x73, KEY = 'bsc500-device';
 let myId = null, trusted = null, openDev = null;      // openDev: a connection that works although the browser says it is closed
@@ -800,7 +818,7 @@ async function here() {
 const utc = t => t.replace('T', ' ').slice(0, 16);  // Open-Meteo with timezone=GMT gives 'YYYY-MM-DDThh:mm'
 async function pushWeather() {
   const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { maximumAge: 600000, timeout: 20000 }));
-  const lat = pos.coords.latitude.toFixed(3), lon = pos.coords.longitude.toFixed(3);
+  const lat = pos.coords.latitude.toFixed(2), lon = pos.coords.longitude.toFixed(2);  // about 1 km, enough for weather
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=GMT&forecast_days=3` +
     '&wind_speed_unit=kmh&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m' +
     '&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,wind_direction_10m' +
