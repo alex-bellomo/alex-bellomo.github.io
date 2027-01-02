@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign projects = site.portfolio | sort: "order" %}
+{% assign next = projects | where_exp: "p", "p.order > page.order" | first | default: projects.first %}
+<div class="container things-container">
+    <div class="row">
+        <div class="{% if page.narrow %}col-md-5{% else %}col-md-8{% endif %}">
+            <img src="/assets/images/{{ page.image }}" class="card-img-top{% if page.image_padded %} padded{% endif %}" alt="{{ page.image_alt | escape }}">
+        </div>
+        <div class="{% if page.narrow %}col-md-5{% else %}col-md-4{% endif %}">
+            <div id="stufflist">
+                <h2><span class="highlighted">{{ page.heading | default: page.name }}</span></h2>
+                <p>{{ page.tagline }}</p>
+                <h3>{{ page.section | default: "What I did" }}</h3>
+                {{ content }}
+                {% for link in page.links %}
+                <a class="button" href="{{ link.url }}">{{ link.text | default: link.url }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="page-break gray"></div>
+<a href="{{ next.url }}">
+    <div class="experience">
+        <div class="sliding-background" id="{{ next.slug }}"></div>
+        <div class="content">
+            <h4>next project:</h4>
+            <h2 class="header">{{ next.name }}</h2>
+        </div>
+    </div>
+</a>

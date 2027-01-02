@@ -1,0 +1,381 @@
+---
+---
+/* fonts */
+
+@font-face {
+  font-family: "Swansea";
+  src: url(../fonts/Swansea/SWANSE__.TTF);
+}
+
+@font-face {
+  font-family: "Swansea";
+  font-weight: bold;
+  src: url(../fonts/Swansea/SWANSE_B.TTF);
+}
+
+html {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  scroll-behavior: smooth;
+}
+
+body {
+  flex: 1;
+  background: url("../images/idk.png");
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: bold;
+}
+
+p, h1, h2, h3, h4, h5 {
+  color: white;
+}
+
+p.small {
+  font-size: 0.75rem;
+}
+
+/* reset padding */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Swansea" !important;
+}
+
+/* animations */
+/* fade animation */
+.fadeIn {
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* highlight animation */
+@keyframes highlight {
+  from {
+  background-size: 0% 100%;
+  background-position: 0% 100%;
+  }
+  to {
+  background-size: 100% 100%;
+  background-position: 0% 0%;
+  }
+}
+span.highlighted {
+  display: inline-block;
+  padding: 2px 6px;
+  background: linear-gradient(135deg, #e052a0, #f15d40); 
+  background-repeat: no-repeat;
+  animation: highlight 0.75s;
+  color: white;
+}
+
+/* ease in out animation */
+.animated {
+  -webkit-transition: all 0.25s ease;
+  -o-transition: all 0.25s ease;
+  transition: all 0.25s ease;
+}
+
+/* helper classes */
+.split {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* beautiful buttons :) */
+.button {
+  display: inline-block;
+  color: white;
+  font-family: serif;
+  font-weight: bold;
+  padding-bottom: 4px;
+  padding-left: 3px;
+  padding-right: 3px;
+  background: linear-gradient(135deg, #e052a0, #f15d40); 
+  background-repeat: no-repeat;
+  background-position: 0% 100%;
+  background-size: 100% 2px;
+  transition: background-size .25s, background-position .15s ease-in .25s;
+
+  &:hover {
+    color: white;
+    background-size: 100% 100%;
+    background-position: 0% 0%;
+    transition: background-position .25s, background-size .15s ease-in .25s;
+    text-decoration: none;
+  }
+}
+
+/* page breaks */
+.page-break {
+  width: 100%;
+
+  &.gradient {
+    background: linear-gradient(135deg, #e052a0, #f15d40); 
+    height: 5px;
+  }
+  &.gray {
+    background: #242424;
+    height: 1px;
+  }
+}
+
+/* MOBILE */
+
+/* about me & project boxes */
+.things-container{
+  padding: 30px 15px;
+
+  img {
+    width: 100%;
+    border-radius: 5px;
+  }
+
+  /* room around pictures that have a white background */
+  img.padded {
+    padding: 24px;
+    background: white;
+  }
+
+  #stufflist {
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      margin: 20px 0 6px;
+    }
+
+    li {
+      color: white;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+
+      &::before {
+        content: "- ";
+      }
+    }
+
+    > .button {
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* columns stack below this width */
+    @media (max-width: 767.98px) {
+      margin-top: 32px;
+    }
+
+    p {
+      font-size: 0.9rem
+    }
+  }
+
+  #buttons {
+    display: flex;
+
+    .button {
+      margin-right: 10px;
+    }
+  }
+}
+
+/* experience */
+#wrap{
+  background:rgba(15, 15, 15, 0.85);
+}
+.hb {
+  width:100%;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  z-index:2;
+}
+
+#amazonvideos {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/amazon_logo.png');
+  background-position: center;
+}
+
+#alexa {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/alexa_logo.png');
+  background-position: center;
+}
+
+#parthean {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/parthean_color.png');
+  background-position: center;
+}
+
+#moonranger {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/moonranger.jpg');
+  background-position: center;
+}
+
+#impactiv {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/impactiv_low.png');
+  background-position: top;
+}
+
+#philanthropy {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/philanthropy.jpg');
+  background-position: center;
+}
+
+#skisnowboard {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/merch.png');
+  background-position: center;
+}
+
+#industry {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/industry.jpg');
+  background-position: center;
+}
+
+#scoops {
+  background: linear-gradient( rgba(15, 15, 15, 0.85), rgba(15, 15, 15, 0.85) ), url('../images/icecream.jpg');
+  background-position: center;
+}
+
+.experience {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #0f0f0f;
+
+  .sliding-background {
+    height: 200px;
+    background-size: cover !important;
+  }
+  
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .header {
+    padding: 2px 6px;
+    text-align: center;
+  }
+
+  &:hover {
+    .header {
+      display: inline-block;
+      background: linear-gradient(135deg, #e052a0, #f15d40); 
+      background-repeat: no-repeat;
+      animation: highlight 0.75s;
+    }
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: center;
+  min-height: 200px;
+  padding: 0 20px;
+
+  .button {
+    margin: 6px 10px;
+  }
+}
+
+.video-box {
+  display: flex;
+  justify-content: center;
+
+  video {
+    width: 75%;
+  }
+}
+
+/* blog */
+.blog {
+  max-width: 720px;
+  min-height: 60vh;
+  color: white;
+
+  h2 {
+    margin-bottom: 24px;
+  }
+
+  /* the first h2 is the page title, later ones are headers in a post */
+  h2:not(:first-child), h3 {
+    font-size: 1.15rem;
+    margin: 28px 0 8px;
+  }
+
+  p, ul, ol {
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  ul, ol {
+    padding-left: 24px;
+  }
+
+  img {
+    margin: 8px 0 24px;
+  }
+
+  a:not(.button) {
+    color: #ff8fc4;
+  }
+
+  pre {
+    color: white;
+    background: #1c1c1c;
+    border-radius: 5px;
+    padding: 12px;
+  }
+
+  pre, pre *, code {
+    font-family: monospace !important;
+  }
+
+  .date {
+    font-size: 0.8rem;
+    color: #c8c8c8;
+    margin-bottom: 4px;
+  }
+
+  .entry {
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #242424;
+
+    h3 {
+      margin-top: 0;
+    }
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 576px) {
+}
