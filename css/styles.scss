@@ -139,6 +139,12 @@ span.highlighted {
     border-radius: 5px;
   }
 
+  /* room around pictures that have a white background */
+  img.padded {
+    padding: 24px;
+    background: white;
+  }
+
   #stufflist {
     ul {
       padding: 0;

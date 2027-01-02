@@ -173,6 +173,12 @@ span.highlighted {
   border-radius: 5px;
 }
 
+/* room around pictures that have a white background */
+.things-container img.padded {
+  padding: 24px;
+  background: white;
+}
+
 .things-container #stufflist ul {
   padding: 0;
   list-style: none;
