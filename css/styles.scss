@@ -145,6 +145,25 @@ span.highlighted {
       list-style: none;
     }
 
+    h3 {
+      font-size: 1.15rem;
+      margin: 20px 0 6px;
+    }
+
+    .small {
+      margin-bottom: 8px;
+    }
+
+    > .button {
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* columns stack below this width */
+    @media (max-width: 767.98px) {
+      margin-top: 20px;
+    }
+
     p {
       font-size: 0.9rem
     }

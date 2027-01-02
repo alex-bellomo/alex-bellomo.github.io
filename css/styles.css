@@ -178,6 +178,27 @@ span.highlighted {
   list-style: none;
 }
 
+.things-container #stufflist h3 {
+  font-size: 1.15rem;
+  margin: 20px 0 6px;
+}
+
+.things-container #stufflist .small {
+  margin-bottom: 8px;
+}
+
+.things-container #stufflist > .button {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* columns stack below this width */
+@media (max-width: 767.98px) {
+  .things-container #stufflist {
+    margin-top: 20px;
+  }
+}
+
 .things-container #stufflist p {
   font-size: 0.9rem;
 }
