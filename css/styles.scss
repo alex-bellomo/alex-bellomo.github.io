@@ -139,10 +139,39 @@ span.highlighted {
     border-radius: 5px;
   }
 
+  /* room around pictures that have a white background */
+  img.padded {
+    padding: 24px;
+    background: white;
+  }
+
   #stufflist {
     ul {
       padding: 0;
       list-style: none;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 20px 0 6px;
+    }
+
+    .small {
+      margin-bottom: 8px;
+    }
+
+    > .button {
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* columns stack below this width */
+    @media (max-width: 767.98px) {
+      margin-top: 20px;
     }
 
     p {

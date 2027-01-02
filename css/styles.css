@@ -173,9 +173,40 @@ span.highlighted {
   border-radius: 5px;
 }
 
+/* room around pictures that have a white background */
+.things-container img.padded {
+  padding: 24px;
+  background: white;
+}
+
 .things-container #stufflist ul {
   padding: 0;
   list-style: none;
+}
+
+.things-container #stufflist h2 {
+  margin-bottom: 14px;
+}
+
+.things-container #stufflist h3 {
+  font-size: 1.15rem;
+  margin: 20px 0 6px;
+}
+
+.things-container #stufflist .small {
+  margin-bottom: 8px;
+}
+
+.things-container #stufflist > .button {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* columns stack below this width */
+@media (max-width: 767.98px) {
+  .things-container #stufflist {
+    margin-top: 20px;
+  }
 }
 
 .things-container #stufflist p {
